@@ -1,2 +1,3 @@
-/sites/*.bak
-.idea
+node_modules/
+site_config/version.json
+.zcode/

@@ -11,16 +11,19 @@ pre-dessert-sites/
 │   └── sites/                    # 单个站点配置
 ├── site_favicon/                 # 站点图标（128×128 PNG 格式）
 │   └── *.png                     # 各站点的 favicon 图标
+├── doc/                          # 适配文档（站点适配指南 / 登录辅助字段说明 / AI 技能安装）
+├── scripts/                      # CI/维护者脚本（login_assist 选择器 lint）
+├── .agents/skills/ms-site-adapt/ # AI 智能体站点适配技能（SKILL.md + 配置 lint 脚本）
 ├── tools/                        # 辅助工具脚本
 ```
 
 ## 📖 使用说明
 
-本配置文件可与相关媒体管理工具配合使用，实现自动站点适配和数据获取。在 Media Saber 等程序的「站点配置订阅」中填入本仓库任一 GitHub 链接（仓库主页 / Release 页 / archive 下载链接均可），程序会自动提取仓库并订阅更新。
+本配置文件可与相关媒体管理工具配合使用，实现自动站点适配和数据获取。在相关工具的「站点配置订阅」中填入本仓库任一 GitHub 链接（仓库主页 / Release 页 / archive 下载链接均可），程序会自动提取仓库并订阅更新。
 
 ## 📦 站点配置更新包标准（适配指南）
 
-本仓库通过 GitHub Release 滚动发布 `site_config.tar.gz` 更新包。**任何按本标准组织发布的 GitHub 仓库，都可以被 Media Saber 等程序订阅**，实现站点配置自动更新。第三方维护者按下述标准组织仓库即可接入。
+本仓库通过 GitHub Release 滚动发布 `site_config.tar.gz` 更新包。**任何按本标准组织发布的 GitHub 仓库，都可以被支持该标准的媒体管理工具订阅**，实现站点配置自动更新。第三方维护者按下述标准组织仓库即可接入。
 
 ### 发布机制
 
@@ -58,7 +61,7 @@ pre-dessert-sites/
 
 ### 订阅方（程序）读取行为
 
-以 Media Saber 为例：
+以典型媒体管理工具为例：
 
 1. 用户在「站点配置订阅」中填写订阅源地址（任意 GitHub 链接，程序自动提取 `owner/repo`）；
 2. 程序拉取 Release 列表，按自身通道（稳定/开发）匹配 `main_` / `dev_` 前缀的最新 Release；
@@ -70,6 +73,14 @@ pre-dessert-sites/
 
 - **免责声明**：配置库属用户自行订阅的第三方来源，程序不内置、不审核配置内容；库维护者应在仓库 README 附带免责声明（可参考本仓库下文 ⚖️ 章节）
 - **许可证**：请自行选择并声明仓库许可证
+
+### 站点 `login_assist` 字段（浏览器登录辅助，可选）
+
+站点 JSON 顶层的可选块，供浏览器扩展类消费方在站点登录页自动识别/填充验证码与两步验证码。**不配置该块的站点完全不受影响**（消费方走内置默认规则）。字段说明、继承规则与贡献约束见 **[doc/login_assist.md](doc/login_assist.md)**。
+
+### 🤖 AI 智能体适配技能（ms-site-adapt）
+
+仓库内置 Agent Skill：在支持 SKILL.md 规范的 AI 编码智能体（Claude Code / ZCode / 爱马仕等）中克隆本仓库即可自动发现，引导智能体完成「踩点 → 编写站点 JSON → 校验 → 测试 → 提交」的完整站点适配。技能字段说明已对照 MS 后端源码核对；其附带的配置校验脚本已接入 CI（`npm run lint:configs`，拦截未知过滤器/schema 等 panic 类错误）。安装与使用见 **[doc/agent_skill.md](doc/agent_skill.md)**。
 
 ## ⚡ 反馈与交流
 
@@ -84,6 +95,7 @@ pre-dessert-sites/
 - 站点图标和素材
 - Bug 修复
 - 文档完善
+- 借助 AI 智能体技能辅助适配（见 [doc/agent_skill.md](doc/agent_skill.md)）
 
 ### 规范性说明
 
@@ -94,6 +106,7 @@ pre-dessert-sites/
    - `site_favicon/{id}.png` 图标名（不含扩展名）
 - 历史兼容站点（如 `bt_` 前缀）可保留前缀，但仍需满足“文件名 = id = 图标名”。
 - `site_config/commons/NexusPHP.json` 为公共框架配置，属于特例，不按站点命名规则修改。
+- 提交前本地自检：`npm install && npm run lint:selectors && npm run lint:configs`（CI 发版前会强制拦截错误）。
 
 请参考 [Issue 模板](https://github.com/mantou568/pre-dessert-sites/issues/new/choose) 提交规范化的问题报告。
 
